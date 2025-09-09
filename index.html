@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHD Alien Countdown</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000; /* black background for neon */
+    font-family: 'Arial', sans-serif;
+  }
+
+  #timer-container {
+    text-align: center;
+  }
+
+  #timer {
+    font-size: 8vw;
+    color: #80A723; /* neon green */
+    text-shadow:
+      0 0 10px #80A723,
+      0 0 20px #B084FF, /* purple glow */
+      0 0 30px #FFD700; /* gold glow */
+    transition: color 0.3s, text-shadow 0.3s; /* smooth updates */
+  }
+
+  #label {
+    font-size: 3vw;
+    color: #FFD700; /* gold */
+    text-shadow: 0 0 5px #FFD700, 0 0 10px #B084FF;
+    margin-top: 0.5em;
+  }
+</style>
+</head>
+<body>
+
+<div id="timer-container">
+  <div id="timer">00:00:00</div>
+  <div id="label">Countdown</div>
+</div>
+
+<!-- Sound effect -->
+<audio id="alarm-sound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" preload="auto"></audio>
+
+<script>
+  const targetDate = new Date("2025-09-08T20:00:00").getTime();
+  const timerEl = document.getElementById("timer");
+  const alarm = document.getElementById("alarm-sound");
+
+  const updateTimer = () => {
+    const now = new Date().getTime();
+    let diff = targetDate - now;
+
+    if(diff <= 0){
+      timerEl.innerHTML = "00:00:00";
+      alarm.play();
+      clearInterval(interval);
+      return;
+    }
+
+    let hours = Math.floor(diff / (1000 * 60 * 60));
+    let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+    seconds = seconds.toString().padStart(2, '0');
+
+    // Smooth transition color glow effect
+    timerEl.style.color = "#80A723";
+    timerEl.style.textShadow =
+      `0 0 10px #80A723, 0 0 20px #B084FF, 0 0 30px #FFD700`;
+
+    timerEl.innerHTML = `${hours}:${minutes}:${seconds}`;
+  };
+
+  updateTimer();
+  const interval = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
